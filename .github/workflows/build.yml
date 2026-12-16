@@ -72,14 +72,30 @@ jobs:
 
         patches = {
             "mksquashfs.c": [
-                (r'(?m)^(\s*)void\s+sighandler\s*\(\s*\)',
-                 r'\1void sighandler(int sig)'),
+                (
+                    r'(?m)^(\s*)void\s+sighandler\s*\(\s*\)',
+                    r'\1void sighandler(int sig)'
+                ),
             ],
             "progressbar.c": [
-                (r'(?m)^(\s*)static\s+void\s+sigwinch_handler\s*\(\s*\)',
-                 r'\1static void sigwinch_handler(int sig)'),
-                (r'(?m)^(\s*)static\s+void\s+sigalrm_handler\s*\(\s*\)',
-                 r'\1static void sigalrm_handler(int sig)'),
+                (
+                    r'(?m)^(\s*)static\s+void\s+sigwinch_handler\s*\(\s*\)',
+                    r'\1static void sigwinch_handler(int sig)'
+                ),
+                (
+                    r'(?m)^(\s*)static\s+void\s+sigalrm_handler\s*\(\s*\)',
+                    r'\1static void sigalrm_handler(int sig)'
+                ),
+            ],
+            "unsquashfs.c": [
+                (
+                    r'(?m)^(\s*)void\s+sigwinch_handler\s*\(\s*\)',
+                    r'\1void sigwinch_handler(int sig)'
+                ),
+                (
+                    r'(?m)^(\s*)void\s+sigalrm_handler\s*\(\s*\)',
+                    r'\1void sigalrm_handler(int sig)'
+                ),
             ],
         }
 
@@ -104,7 +120,7 @@ jobs:
 
         echo "===== Verify signal handlers ====="
         grep -nE 'sighandler|sigwinch_handler|sigalrm_handler' \
-          mksquashfs.c progressbar.c
+          mksquashfs.c progressbar.c unsquashfs.c
 
     - name: Compile the firmware
       if: (!cancelled())
