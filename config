@@ -1,20 +1,20 @@
-### Target Vendor/Product (support only Ralink RT3883/MT7620/MT7621/MT7628)
+### 仅支持 Ralink RT3883/MT7620/MT7621/MT7628
 CONFIG_VENDOR=Ralink
 CONFIG_PRODUCT=MT7621
 
-### Target ProductID (board select, max 12 symbols)
+### 目标产品ID（板卡选择，最多12个字符）
 CONFIG_FIRMWARE_PRODUCT_ID="RM2100"
 
-### Linux kernel and toolchain
+### Linux 内核与工具链
 CONFIG_FIRMWARE_INCLUDE_SFE=y
 
 CONFIG_LINUXDIR=linux-4.4.x
 
 ############################################################
-### Linux kernel configuration
+### Linux 内核配置
 ############################################################
 
-### Enable IPv6 support
+### 启用 IPv6 支持
 CONFIG_FIRMWARE_ENABLE_IPV6=y
 
 ### Enable USB support
@@ -81,10 +81,10 @@ CONFIG_FIRMWARE_INCLUDE_NFSC=n
 CONFIG_FIRMWARE_INCLUDE_CIFS=n
 
 ############################################################
-### Userspace configuration
+### 用户配置
 ############################################################
 
-### Include WebUI international resources. Increased firmware size
+### 语言包。固件体积有所增加。
 CONFIG_FIRMWARE_INCLUDE_LANG_CN=y
 #CONFIG_FIRMWARE_INCLUDE_LANG_BR=y
 #CONFIG_FIRMWARE_INCLUDE_LANG_CZ=y
@@ -248,7 +248,7 @@ CONFIG_FIRMWARE_INCLUDE_TROJAN=n
 CONFIG_FIRMWARE_INCLUDE_SSOBFS=n
 
 #adbyby plus+
-CONFIG_FIRMWARE_INCLUDE_ADBYBY=y
+CONFIG_FIRMWARE_INCLUDE_ADBYBY=n
 
 #smartdns
 CONFIG_FIRMWARE_INCLUDE_SMARTDNS=n
@@ -275,7 +275,7 @@ CONFIG_FIRMWARE_INCLUDE_MENTOHUST=n
 CONFIG_FIRMWARE_INCLUDE_SQM=n
 
 #wireguard 10k
-CONFIG_FIRMWARE_INCLUDE_WIREGUARD=y
+CONFIG_FIRMWARE_INCLUDE_WIREGUARD=n
 
 #frpc
 CONFIG_FIRMWARE_INCLUDE_FRPC=n
