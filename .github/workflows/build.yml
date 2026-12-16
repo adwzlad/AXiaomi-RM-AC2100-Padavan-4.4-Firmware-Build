@@ -70,25 +70,41 @@ jobs:
         from pathlib import Path
         import re
 
-        p = Path("mksquashfs.c")
-        source = p.read_text()
+        patches = {
+            "mksquashfs.c": [
+                (r'(?m)^(\s*)void\s+sighandler\s*\(\s*\)',
+                 r'\1void sighandler(int sig)'),
+            ],
+            "progressbar.c": [
+                (r'(?m)^(\s*)static\s+void\s+sigwinch_handler\s*\(\s*\)',
+                 r'\1static void sigwinch_handler(int sig)'),
+                (r'(?m)^(\s*)static\s+void\s+sigalrm_handler\s*\(\s*\)',
+                 r'\1static void sigalrm_handler(int sig)'),
+            ],
+        }
 
-        pattern = r'(?m)^(\s*)void\s+sighandler\s*\(\s*\)'
-        source, count = re.subn(
-            pattern,
-            r'\1void sighandler(int sig)',
-            source,
-            count=1
-        )
+        for filename, replacements in patches.items():
+            path = Path(filename)
+            source = path.read_text()
 
-        if count != 1:
-            raise SystemExit("ERROR: sighandler declaration not found or unexpected.")
+            for pattern, replacement in replacements:
+                source, count = re.subn(
+                    pattern, replacement, source, count=1
+                )
+                if count != 1:
+                    raise SystemExit(
+                        f"ERROR: {filename}: expected exactly one match: {pattern}"
+                    )
 
-        p.write_text(source)
-        print("SquashFS compatibility patch applied.")
+            path.write_text(source)
+            print(f"Patched {filename}")
+
+        print("All SquashFS signal-handler patches applied.")
         PY
 
-        grep -n -A2 -B2 'sighandler' mksquashfs.c
+        echo "===== Verify signal handlers ====="
+        grep -nE 'sighandler|sigwinch_handler|sigalrm_handler' \
+          mksquashfs.c progressbar.c
 
     - name: Compile the firmware
       if: (!cancelled())
