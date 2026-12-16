@@ -60,6 +60,36 @@ jobs:
         chmod +x build_firmware_modify && chmod +x $custom_script
         ./$custom_script
 
+    # 新增：修复 SquashFS 4.3 编译兼容性
+    - name: Fix SquashFS 4.3 compatibility
+      if: (!cancelled())
+      run: |
+        cd $work_dir/tools/mksquashfs_xz/squashfs-4.3
+
+        python3 - <<'PY'
+        from pathlib import Path
+        import re
+
+        p = Path("mksquashfs.c")
+        source = p.read_text()
+
+        pattern = r'(?m)^(\s*)void\s+sighandler\s*\(\s*\)'
+        source, count = re.subn(
+            pattern,
+            r'\1void sighandler(int sig)',
+            source,
+            count=1
+        )
+
+        if count != 1:
+            raise SystemExit("ERROR: sighandler declaration not found or unexpected.")
+
+        p.write_text(source)
+        print("SquashFS compatibility patch applied.")
+        PY
+
+        grep -n -A2 -B2 'sighandler' mksquashfs.c
+
     - name: Compile the firmware
       if: (!cancelled())
       id: compile
